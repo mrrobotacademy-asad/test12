@@ -1,0 +1,2282 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="maison">
+  <title>الاختبار الأسبوعي — الدرس 4-3: طرق تقييم المواقع الإلكترونية | منصة كودجي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Maison-inspired dark espresso foundation + 2. Kodgy Dark Theme user tokens */
+      --background: #14100d;
+      --surface-container-low: #1a1511;
+      --surface-container: #201a15;
+      --surface-container-high: #2b231d;
+
+      /* Type */
+      --on-surface: #f7f3ed;
+      --on-surface-variant: #c7bdb1;
+
+      /* Rules & borders */
+      --outline: #5c4d40;
+      --outline-variant: #382e25;
+
+      /* Accents */
+      --primary: #f59e0b;
+      --primary-hover: #fbbf24;
+      --on-primary: #14100d;
+      --primary-container: #33240d;
+      --on-primary-container: #fde68a;
+      --secondary: #c9b083;
+      --tertiary: #38bdf8;
+      --tertiary-container: #122b38;
+      --error: #f87171;
+      --error-container: #361818;
+      --on-error: #14100d;
+
+      /* Data series */
+      --data-1: #f59e0b;
+      --data-2: #34d399;
+      --data-3: #38bdf8;
+      --data-4: #f87171;
+      --data-context: #6e6256;
+
+      /* Fonts */
+      --font-headline: 'Cairo', sans-serif;
+      --font-body: 'Cairo', sans-serif;
+      --font-label: 'Cairo', 'JetBrains Mono', monospace;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.5rem;
+      --rounded-lg: 0.75rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(247, 243, 237, 0.04);
+      --timer-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      --primary-tint: rgba(245, 158, 11, 0.14);
+      --positive-tint: rgba(52, 211, 153, 0.14);
+      --warning-tint: rgba(251, 191, 36, 0.14);
+      --error-tint: rgba(248, 113, 113, 0.14);
+      --info-tint: rgba(56, 189, 248, 0.14);
+
+      /* 3. Shared tokens */
+      --positive: #34d399;
+      --warning: #fbbf24;
+      --focus: var(--primary);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.65rem, 1.3rem + 1.1vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.08rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.02rem);
+      --label-size: 0.8125rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      letter-spacing: 0;
+    }
+    header { position: static !important; }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1020px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header / Masthead */
+    .masthead {
+      background-color: var(--surface-container);
+      border: var(--hairline);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--panel-highlight);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .masthead-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+
+    .brand-eyebrow {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .page-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .page-subtitle {
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      max-width: 65ch;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Main Tabs */
+    .main-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      background-color: var(--surface-container-low);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-lg);
+      border: var(--hairline);
+    }
+
+    .tab-btn {
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out), border-color var(--dur-short) var(--ease-in-out);
+    }
+
+    .tab-btn:hover {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    .tab-btn.active {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: grid;
+      gap: var(--space-lg);
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Panels */
+    .card {
+      background-color: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--panel-highlight);
+    }
+
+    .card-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .card-lead {
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 700;
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-high);
+      color: var(--on-surface-variant);
+    }
+
+    .badge-accent {
+      background-color: var(--primary-tint);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    .badge-info {
+      background-color: var(--info-tint);
+      color: var(--tertiary);
+      border-color: var(--tertiary);
+    }
+
+    .badge-positive {
+      background-color: var(--positive-tint);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    /* Info Blocks */
+    .info-block {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-right: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+
+    .info-block.warning {
+      background-color: var(--surface-container-low);
+      border-right-color: var(--warning);
+    }
+
+    .info-block-title {
+      font-weight: 700;
+      color: var(--on-primary-container);
+      margin: 0 0 var(--space-sm) 0;
+      font-size: var(--subhead-size);
+    }
+
+    .instructions-list {
+      margin: 0;
+      padding: 0 var(--space-lg) 0 0;
+      display: grid;
+      gap: var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    /* Map Grid on Instructions Tab */
+    .card-wrapper { container-type: inline-size; }
+
+    .exam-map-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin: var(--space-md) 0 var(--space-lg) 0;
+    }
+
+    @container (max-width: 620px) {
+      .exam-map-grid { grid-template-columns: 1fr; }
+    }
+
+    .map-tile {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 2px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .map-tile-label {
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+    }
+
+    .map-tile-value {
+      font-family: var(--font-mono), var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .map-tile-sub {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-lg);
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-size: var(--body-size);
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-full { width: 100%; }
+
+    .btn-secondary {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container-low);
+      border-color: var(--secondary);
+    }
+
+    .btn-info {
+      background-color: var(--tertiary-container);
+      color: var(--tertiary);
+      border-color: var(--tertiary);
+    }
+
+    .btn-info:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn-success {
+      background-color: var(--positive);
+      color: var(--on-primary);
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background-color: var(--positive);
+      filter: brightness(1.08);
+    }
+
+    .btn-copy {
+      width: 100%;
+      background-color: var(--positive-tint);
+      color: var(--positive);
+      border-color: var(--positive);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .btn-copy:hover:not(:disabled) {
+      background-color: var(--positive);
+      color: var(--on-primary);
+    }
+
+    /* Form Controls */
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+      margin: var(--space-md) 0 var(--space-lg) 0;
+    }
+
+    .field-label {
+      font-weight: 700;
+      color: var(--on-surface);
+      font-size: var(--body-size);
+    }
+
+    .text-input, .essay-textarea {
+      width: 100%;
+      padding: var(--space-md);
+      background-color: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .text-input:focus, .essay-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-tint);
+    }
+
+    .text-input.input-error {
+      border-color: var(--error);
+      box-shadow: 0 0 0 3px var(--error-tint);
+    }
+
+    .essay-textarea {
+      min-height: 150px;
+      resize: vertical;
+      line-height: 1.7;
+    }
+
+    .inline-message {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 600;
+      display: none;
+    }
+
+    .inline-message.show { display: block; }
+    .inline-message.error {
+      background-color: var(--error-container);
+      color: var(--error);
+      border: 1px solid var(--error);
+    }
+    .inline-message.success {
+      background-color: var(--positive-tint);
+      color: var(--positive);
+      border: 1px solid var(--positive);
+    }
+
+    /* Floating Timer */
+    .floating-timer {
+      position: fixed;
+      bottom: var(--space-lg);
+      left: var(--space-lg);
+      z-index: 40;
+      background-color: var(--surface-container-high);
+      border: 2px solid var(--primary);
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-md);
+      display: none;
+      align-items: center;
+      gap: var(--space-sm);
+      box-shadow: var(--timer-shadow);
+    }
+
+    .floating-timer.visible { display: inline-flex; }
+    .floating-timer.low-time {
+      border-color: var(--error);
+      background-color: var(--error-container);
+    }
+
+    .timer-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+    }
+
+    .timer-value {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--on-primary-container);
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+    }
+
+    .floating-timer.low-time .timer-value {
+      color: var(--error);
+    }
+
+    /* Active Quiz Top Bar, Progress, & Dot Grid */
+    .quiz-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .quiz-student-pill {
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 700;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-bottom: var(--space-md);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .dot-grid-panel {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .dot-grid-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .dot-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      display: inline-block;
+      border: 1px solid var(--outline);
+    }
+    .legend-swatch.current { background-color: var(--primary); border-color: var(--primary); }
+    .legend-swatch.answered { background-color: var(--tertiary); border-color: var(--tertiary); }
+    .legend-swatch.checked { background-color: var(--positive); border-color: var(--positive); }
+
+    .question-dots {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .q-dot {
+      min-height: 44px;
+      min-width: 44px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .q-dot:hover {
+      border-color: var(--secondary);
+      color: var(--on-surface);
+    }
+
+    .q-dot.answered {
+      background-color: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+
+    .q-dot.checked-ok {
+      background-color: var(--positive-tint);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    .q-dot.checked-err {
+      background-color: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .q-dot.current {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: 0 0 0 2px var(--primary-tint);
+    }
+
+    /* Question Area */
+    .question-box {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-bottom: var(--space-md);
+    }
+
+    .question-text {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-lg) 0;
+      line-height: 1.65;
+    }
+
+    .options-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 52px;
+      padding: var(--space-md);
+      background-color: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-align: right;
+      font-size: var(--body-size);
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .option-btn:hover {
+      background-color: var(--surface-container-high);
+      border-color: var(--secondary);
+    }
+
+    .option-btn.selected {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    .option-btn.correct {
+      background-color: var(--positive-tint);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    .option-btn.wrong {
+      background-color: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .option-letter {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      border: 1px solid var(--outline);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    .option-btn.selected .option-letter {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .option-btn.correct .option-letter {
+      background-color: var(--positive);
+      border-color: var(--positive);
+      color: var(--on-primary);
+    }
+
+    .option-btn.wrong .option-letter {
+      background-color: var(--error);
+      border-color: var(--error);
+      color: var(--on-primary);
+    }
+
+    .essay-helper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Feedback Area */
+    .feedback-card {
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-md);
+      border: 1px solid var(--outline);
+      background-color: var(--surface-container-low);
+    }
+
+    .feedback-card.ok {
+      border-color: var(--positive);
+      background-color: var(--positive-tint);
+    }
+
+    .feedback-card.err {
+      border-color: var(--error);
+      background-color: var(--error-container);
+    }
+
+    .feedback-card.guide {
+      border-color: var(--tertiary);
+      background-color: var(--tertiary-container);
+    }
+
+    .feedback-heading {
+      font-weight: 800;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+
+    .feedback-body {
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.75;
+    }
+
+    /* Navigation Controls */
+    .nav-controls {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .submit-zone {
+      margin-top: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: var(--hairline);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .confirm-panel {
+      display: none;
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--warning);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      gap: var(--space-md);
+    }
+    .confirm-panel.show { display: grid; }
+
+    .confirm-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Results & KPIs */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin: var(--space-lg) 0;
+    }
+
+    @container (max-width: 680px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .kpi-card {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      text-align: center;
+    }
+
+    .kpi-card.positive { border-top-color: var(--positive); }
+    .kpi-card.info { border-top-color: var(--tertiary); }
+    .kpi-card.secondary { border-top-color: var(--secondary); }
+
+    .kpi-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono), var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+    }
+
+    /* Certificate */
+    .certificate-box {
+      background-color: var(--surface-container-low);
+      border: 2px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      text-align: center;
+      margin: var(--space-lg) 0;
+      box-shadow: var(--panel-highlight);
+    }
+
+    .certificate-inner {
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+
+    .cert-eyebrow {
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+    }
+
+    .cert-title {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      color: var(--on-primary-container);
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    .student-name {
+      font-size: var(--display-size);
+      font-weight: 800;
+      color: var(--primary);
+      margin: var(--space-sm) 0;
+    }
+
+    .cert-score {
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      color: var(--positive);
+      margin: var(--space-md) 0;
+    }
+
+    .cert-seal {
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Detailed Report */
+    .report-details {
+      display: grid;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .report-item {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-right: 4px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .report-item.ok { border-right-color: var(--positive); }
+    .report-item.err { border-right-color: var(--error); }
+    .report-item.essay { border-right-color: var(--tertiary); }
+
+    .report-q-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      font-weight: 700;
+    }
+
+    .report-line {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.7;
+    }
+
+    .report-line strong {
+      color: var(--on-surface);
+    }
+
+    .whatsapp-hint {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      text-align: center;
+    }
+
+    .result-actions {
+      display: flex;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: var(--space-lg);
+    }
+
+    .hidden-panel { display: none; }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .main-tabs {
+        grid-template-columns: 1fr;
+      }
+      .nav-controls {
+        grid-template-columns: 1fr;
+      }
+      .floating-timer {
+        bottom: var(--space-sm);
+        left: var(--space-sm);
+        padding: var(--space-xs) var(--space-md);
+      }
+      .card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header class="masthead">
+      <div class="masthead-top">
+        <div>
+          <p class="brand-eyebrow">منصة كودجي التعليمية — الصف الثاني الثانوي (البكالوريا المصرية)</p>
+          <h1 class="page-title">الاختبار الأسبوعي: طرق تقييم المواقع الإلكترونية</h1>
+          <p class="page-subtitle">الوحدة الرابعة — الدرس الثالث (4-3) | أسئلة الكتاب المدرسي وكتاب الأداءات والتقييمات الرسمية</p>
+        </div>
+        <div class="meta-strip">
+          <span class="badge badge-accent">23 سؤالاً</span>
+          <span class="badge badge-info">90 دقيقة</span>
+          <span class="badge">تقييم ذاتي وتقرير فوري</span>
+        </div>
+      </div>
+
+      <nav class="main-tabs" aria-label="أقسام الاختبار">
+        <button type="button" class="tab-btn" id="tab-btn-instructions" onclick="switchMainTab('instructions')">📖 التعليمات</button>
+        <button type="button" class="tab-btn active" id="tab-btn-quiz" onclick="switchMainTab('quiz')">📝 الاختبار</button>
+        <button type="button" class="tab-btn" id="tab-btn-result" onclick="switchMainTab('result')">🎉 النتيجة والشهادة</button>
+      </nav>
+    </header>
+
+    <!-- تبويب التعليمات -->
+    <main>
+      <div class="tab-content" id="tab-instructions">
+        <section class="card card-wrapper">
+          <h2 class="card-title">📖 تعليمات وخريطة الاختبار الأسبوعي</h2>
+          <p class="card-lead">يغطي هذا الاختبار جميع مفاهيم الدرس الثالث من الوحدة الرابعة: التقييم النوعي والكمي، التقييم الإرشادي، اختبارات قابلية الاستخدام، المقابلات المباشرة، ومؤشرات تحليلات الويب (<bdi dir="ltr">PV</bdi>، معدل الارتداد، <bdi dir="ltr">CVR</bdi>، واختبار <bdi dir="ltr">A/B</bdi>).</p>
+
+          <div class="exam-map-grid">
+            <div class="map-tile">
+              <div class="map-tile-label">الأسئلة الموضوعية</div>
+              <div class="map-tile-value">15</div>
+              <div class="map-tile-sub">اختيار من متعدد (من التقييمات والكتاب المدرسي)</div>
+            </div>
+            <div class="map-tile">
+              <div class="map-tile-label">الأسئلة المقالية</div>
+              <div class="map-tile-value">8</div>
+              <div class="map-tile-sub">أسئلة تفسير ومقارنة وشرح مع نماذج استرشادية</div>
+            </div>
+            <div class="map-tile">
+              <div class="map-tile-label">المدة الزمنية</div>
+              <div class="map-tile-value">90 د</div>
+              <div class="map-tile-sub">إجمالي 23 سؤالاً مع عداد وقت عائم</div>
+            </div>
+          </div>
+
+          <div class="info-block warning">
+            <h3 class="info-block-title">📝 تعليمات أداء الاختبار:</h3>
+            <ol class="instructions-list">
+              <li>أدخل اسمك الثلاثي في تبويب الاختبار لتوثيق شهادة الإتمام والتقرير النهائي.</li>
+              <li>اقرأ كل سؤال بعناية قبل الإجابة، ويمكنك التنقل بحرية بين الأسئلة عبر شبكة النقاط أو أزرار السابق والتالي.</li>
+              <li>للاسئلة الموضوعية (1–15): اختر الإجابة الصحيحة، ويمكنك استخدام زر <strong>«🔍 تحقق»</strong> لإظهار التعليل العلمي فورًا.</li>
+              <li>للأسئلة المقالية (16–23): اكتب إجابة منظمة ومفصلة مستمدة من فهمك للدرس، ثم اضغط «تحقق» لمقارنة إجابتك بنموذج الإجابة الرسمي.</li>
+              <li>بعد الانتهاء من جميع الأسئلة، اضغط <strong>«✔ تأكيد إنهاء الاختبار وإرسال الإجابات»</strong> لعرض النتيجة والشهادة ونسخ التقرير.</li>
+            </ol>
+          </div>
+
+          <button type="button" class="btn btn-full" onclick="switchMainTab('quiz')">🚀 ابدأ الاختبار الآن</button>
+        </section>
+      </div>
+
+      <!-- تبويب الاختبار -->
+      <div class="tab-content active" id="tab-quiz">
+        <section class="card" id="quiz-setup">
+          <h2 class="card-title">📝 الاختبار الأسبوعي — الدرس الثالث (طرق تقييم المواقع الإلكترونية)</h2>
+          <p class="card-lead">15 سؤال اختيار من متعدد + 8 أسئلة مقالية (حصريًا من الكتاب المدرسي وكتاب التقييمات والأداءات).</p>
+
+          <div class="field-group">
+            <label class="field-label" for="student-name-input">👤 اسم الطالب الثلاثي:</label>
+            <input type="text" id="student-name-input" class="text-input" placeholder="مثال: يوسف أحمد محمد" autocomplete="name">
+            <div id="setup-message" class="inline-message error" role="alert"></div>
+          </div>
+
+          <button type="button" class="btn btn-full" onclick="startQuiz()">🚀 ابدأ الاختبار الآن</button>
+        </section>
+
+        <section class="card hidden-panel" id="quiz-container">
+          <div class="quiz-header-row">
+            <div>
+              <h2 class="card-title" id="question-title">السؤال 1</h2>
+              <div class="quiz-student-pill" id="active-student-badge">الطالب: —</div>
+            </div>
+            <span class="badge badge-accent" id="quiz-progress">1 من 23</span>
+          </div>
+
+          <div class="progress-track" aria-label="نسبة التقدم في الاختبار">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+
+          <div class="dot-grid-panel">
+            <div class="dot-grid-header">
+              <span><strong>خريطة الأسئلة:</strong> اضغط على رقم أي سؤال للانتقال إليه مباشرة</span>
+              <div class="dot-legend">
+                <span class="legend-item"><span class="legend-swatch current"></span> الحالي</span>
+                <span class="legend-item"><span class="legend-swatch answered"></span> مجاب</span>
+                <span class="legend-item"><span class="legend-swatch checked"></span> تم التحقق</span>
+              </div>
+            </div>
+            <div class="question-dots" id="question-dots"></div>
+          </div>
+
+          <div id="dynamic-quiz-area"></div>
+          <div id="feedback-area"></div>
+
+          <div class="nav-controls">
+            <button type="button" class="btn btn-secondary" id="prev-quiz" onclick="navigateQuiz(-1)">◀ السابق</button>
+            <button type="button" class="btn btn-info" id="check-btn" onclick="checkCurrentAnswer()">🔍 تحقق</button>
+            <button type="button" class="btn btn-secondary" id="next-quiz" onclick="navigateQuiz(1)">التالي ▶</button>
+          </div>
+
+          <div class="submit-zone">
+            <button type="button" class="btn btn-success btn-full" id="submit-trigger-btn" onclick="submitQuiz()">✔ تأكيد إنهاء الاختبار وإرسال الإجابات</button>
+            <div class="confirm-panel" id="submit-confirm-panel" role="region" aria-label="تأكيد إنهاء الاختبار">
+              <div id="submit-confirm-text" class="feedback-body"></div>
+              <div class="confirm-actions">
+                <button type="button" class="btn btn-success" onclick="confirmSubmitQuiz()">نعم، إنهاء الاختبار وعرض النتيجة</button>
+                <button type="button" class="btn btn-secondary" onclick="cancelSubmitConfirm()">العودة لمراجعة الإجابات</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- تبويب النتيجة -->
+      <div class="tab-content" id="tab-result">
+        <section class="card card-wrapper" id="result-empty-state">
+          <h2 class="card-title">📊 النتيجة والشهادة</h2>
+          <p class="card-lead">لم تقم بإنهاء الاختبار بعد. أكمل الأسئلة الـ 23 في تبويب «الاختبار» واضغط على زر الإنهاء لعرض نتيجتك التفصيلية وشهادة الإتمام.</p>
+          <button type="button" class="btn" onclick="switchMainTab('quiz')">📝 الانتقال إلى الاختبار</button>
+        </section>
+
+        <section class="card card-wrapper hidden-panel" id="result-container">
+          <h2 class="card-title">🎉 نتيجة الاختبار الأسبوعي</h2>
+          <p class="card-lead" id="score-summary"></p>
+
+          <div class="kpi-grid">
+            <div class="kpi-card positive">
+              <div class="kpi-label">النسبة الإجمالية</div>
+              <div class="kpi-value" id="kpi-percent">0%</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">الاختيار من متعدد</div>
+              <div class="kpi-value" id="kpi-mcq">0 / 15</div>
+            </div>
+            <div class="kpi-card info">
+              <div class="kpi-label">الأسئلة المقالية</div>
+              <div class="kpi-value" id="kpi-essay">0 / 8</div>
+            </div>
+            <div class="kpi-card secondary">
+              <div class="kpi-label">الوقت المستغرق</div>
+              <div class="kpi-value" id="kpi-time">00:00</div>
+            </div>
+          </div>
+
+          <div class="certificate-box" id="certificate">
+            <div class="certificate-inner">
+              <div class="cert-eyebrow">منصة كودجي التعليمية — شهادة إتمام رسمية</div>
+              <h3 class="cert-title">📜 شهادة إتمام اختبار</h3>
+              <p>تشهد منصة كودجي بأن الطالب / الطالبة:</p>
+              <div class="student-name" id="cert-name">—</div>
+              <p>قد أتم بنجاح اختبار <strong>الدرس الثالث (الوحدة الرابعة): طرق تقييم المواقع الإلكترونية</strong></p>
+              <p class="cert-score" id="cert-score">🌟 النتيجة: 0%</p>
+              <div class="cert-seal">
+                <span>👨‍🏫 اعتماد: المهندس أندرو مجدي</span>
+                <span>📅 <span id="cert-date">—</span></span>
+                <span>🤖 تقييم آلي — منصة كودجي</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <button type="button" class="btn btn-copy" onclick="copyReportToClipboard()">
+              📋 انسخ التقرير وارسله عبر الواتساب لفريق المتابعة
+            </button>
+            <div id="copy-feedback" class="inline-message success" role="status"></div>
+            <div class="whatsapp-hint">
+              <span>💡</span>
+              <span>بعد الضغط على الزر، اذهب إلى واتساب وألصق التقرير (<bdi dir="ltr">Paste</bdi>) وأرسله للمهندس أندرو مجدي</span>
+            </div>
+          </div>
+
+          <h3 class="card-title" style="margin-top: var(--space-xl);">📑 المراجعة التفصيلية للإجابات (23 سؤالاً)</h3>
+          <div id="report-details-container" class="report-details"></div>
+
+          <div class="result-actions">
+            <button type="button" class="btn btn-secondary" id="reset-quiz-btn" onclick="resetQuiz(this)">🔄 إعادة الاختبار</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- عداد الوقت العائم -->
+  <div class="floating-timer" id="floating-timer" aria-live="polite">
+    <span class="timer-label">⏱️ المتبقي:</span>
+    <span class="timer-value" id="timer-display">90:00</span>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const TOTAL_DURATION_SECONDS = 90 * 60;
+
+    const QUESTIONS = [
+      // 15 سؤال اختيار من متعدد (حصرياً من الدرس 4-3: طرق تقييم المواقع الإلكترونية)
+      {
+        id: 1,
+        type: `mcq`,
+        source: `التقييمات الرسمية`,
+        topic: `التقييم النوعي`,
+        question: `أي من الطرق التالية يُعد من أدوات التقييم النوعي لفهم تجربة المستخدم وأسباب السلوك؟`,
+        options: [
+          `اختبار قابلية الاستخدام`,
+          `تحليلات الويب`,
+          `اختبار A/B`,
+          `معدل التحويل (CVR)`
+        ],
+        correct: 0,
+        explanation: `اختبار قابلية الاستخدام أداة تقييم نوعي تعتمد على مراقبة المستخدمين أثناء استكشاف الموقع لفهم التجربة والأسباب المحتملة («لماذا»)، بينما البقية أدوات ومؤشرات تقييم كمي.`
+      },
+      {
+        id: 2,
+        type: `mcq`,
+        source: `التقييمات الرسمية`,
+        topic: `التقييم الكمي`,
+        question: `ما هو مصطلح التقييم الذي يركز على القياس بالأرقام واستخدام بيانات عددية ومقاييس محددة بوضوح؟`,
+        options: [
+          `التقييم النوعي`,
+          `التقييم الإرشادي`,
+          `التقييم الكمي`,
+          `المقابلات المباشرة`
+        ],
+        correct: 2,
+        explanation: `التقييم الكمي يستخدم البيانات العددية والمقاييس المحددة لقياس السلوك والنتائج بالأرقام («كم»)، على عكس التقييم النوعي الذي يركز على الفهم التفصيلي.`
+      },
+      {
+        id: 3,
+        type: `mcq`,
+        source: `التقييمات والكتاب المدرسي`,
+        topic: `التقييم الإرشادي`,
+        question: `ماذا يُقصد بمصطلح «التقييم الإرشادي (Heuristic Evaluation)»؟`,
+        options: [
+          `قياس السلوك بالأرقام والبيانات العددية.`,
+          `مراجعة يجريها خبراء لواجهة المستخدم استنادًا إلى قواعد عملية.`,
+          `اختبار خيارين لمعرفة أيهما يحقق نتائج أفضل.`,
+          `إحصاء إجمالي عدد زيارات الصفحات.`
+        ],
+        correct: 1,
+        explanation: `التقييم الإرشادي هو شكل من أشكال التقييم النوعي، يقوم فيه الخبراء بمراجعة واجهة المستخدم (UI) استنادًا إلى قواعد أو مبادئ إرشادية عملية لتحديد مشكلات الاستخدام.`
+      },
+      {
+        id: 4,
+        type: `mcq`,
+        source: `التقييمات والكتاب المدرسي`,
+        topic: `القواعد الإرشادية`,
+        question: `أي من الخيارات التالية يُعد من القواعد الإرشادية الأساسية لواجهة المستخدم في الدرس؟`,
+        options: [
+          `معدل الارتداد (Bounce Rate)`,
+          `إجمالي مشاهدات الصفحة (PV)`,
+          `منع الأخطاء`,
+          `معدل التحويل (CVR)`
+        ],
+        correct: 2,
+        explanation: `القواعد الإرشادية الثلاث المقررة في الدرس لفحص واجهة المستخدم هي: الاتساق، ومنع الأخطاء، ووضوح حالة النظام. أما البقية فهي مؤشرات كمية في تحليلات الويب.`
+      },
+      {
+        id: 5,
+        type: `mcq`,
+        source: `التقييمات الرسمية`,
+        topic: `اختبار قابلية الاستخدام`,
+        question: `أي من الخيارات التالية يُعد الوصف الصحيح لاختبار قابلية الاستخدام؟`,
+        options: [
+          `قياس السلوك بالأرقام والبيانات العددية.`,
+          `مراقبة العمليات الفعلية للمستخدمين لتحديد النقاط التي يصعب استخدامها.`,
+          `مقارنة خيارين للتحقق من أيهما أفضل.`,
+          `تحليل بيانات الويب تلقائيًا دون مشاركة بشرية.`
+        ],
+        correct: 1,
+        explanation: `اختبار قابلية الاستخدام يعني جعل المستخدمين يستكشفون الموقع فعليًا ومراقبة عملياتهم لتحديد النقاط التي يصعب استخدامها.`
+      },
+      {
+        id: 6,
+        type: `mcq`,
+        source: `التقييمات والكتاب المدرسي`,
+        topic: `اختبار A/B`,
+        question: `ما هي التقنية التي تقارن بين خيارين أو تصميمين (A و B) للتحقق من أيهما يؤدي إلى نتائج أفضل؟`,
+        options: [
+          `تحليلات الويب`,
+          `التقييم الإرشادي`,
+          `اختبار A/B`,
+          `اختبار قابلية الاستخدام`
+        ],
+        correct: 2,
+        explanation: `اختبار A/B هو تقنية تقييم كمي تُعد فيها نسختان A و B وتُقارنان في تجربة منظمة وفق مقياس محدد لمعرفة أيهما أكثر فعالية.`
+      },
+      {
+        id: 7,
+        type: `mcq`,
+        source: `التقييمات والكتاب المدرسي`,
+        topic: `مؤشرات تحليلات الويب`,
+        question: `ماذا يمثل مؤشر (PV) في أدوات تحليلات الويب؟`,
+        options: [
+          `إجمالي مرات مشاهدة الصفحة.`,
+          `معدل التحويل للأهداف.`,
+          `نسبة الارتداد للموقع.`,
+          `القواعد الإرشادية للخبراء.`
+        ],
+        correct: 0,
+        explanation: `يرمز الاختصار PV (Page Views) إلى إجمالي عدد مرات مشاهدة صفحة ما على الموقع الإلكتروني.`
+      },
+      {
+        id: 8,
+        type: `mcq`,
+        source: `التقييمات والكتاب المدرسي`,
+        topic: `مؤشرات تحليلات الويب`,
+        question: `ما هو المصطلح الذي يعبر (في أمثلته المبسطة) عن نسبة الجلسات أو المستخدمين الذين غادروا الموقع بعد مشاهدة الصفحة الأولى فقط؟`,
+        options: [
+          `معدل التحويل (CVR)`,
+          `مشاهدات الصفحة (PV)`,
+          `معدل الارتداد (Bounce Rate)`,
+          `التقييم الإرشادي`
+        ],
+        correct: 2,
+        explanation: `معدل الارتداد (Bounce Rate) مؤشر للتفاعل يمثل في أمثلته المبسطة نسبة الجلسات التي تنتهي بعد مشاهدة صفحة واحدة فقط.`
+      },
+      {
+        id: 9,
+        type: `mcq`,
+        source: `الكتاب المدرسي`,
+        topic: `مؤشرات تحليلات الويب`,
+        question: `ما المؤشر الذي يوضح نسبة المستخدمين أو الجلسات التي حققت إجراءً مستهدفًا (هدفًا محددًا)؟`,
+        options: [
+          `إجمالي مشاهدات الصفحة (PV)`,
+          `معدل التحويل (CVR)`,
+          `معدل الارتداد (Bounce Rate)`,
+          `قاعدة الاتساق`
+        ],
+        correct: 1,
+        explanation: `معدل التحويل (CVR) يقيس نسبة المستخدمين أو الجلسات التي حققت إجراءً مستهدفًا، مع تحديد المقام وطريقة الحساب.`
+      },
+      {
+        id: 10,
+        type: `mcq`,
+        source: `الكتاب المدرسي`,
+        topic: `التمييز بين النوعي والكمي`,
+        question: `أي من الأزواج التالية يندرج بالكامل تحت طرق التقييم الكمي كما ورد في الدرس؟`,
+        options: [
+          `اختبار قابلية الاستخدام والمقابلات`,
+          `تحليلات الويب واختبار A/B`,
+          `التقييم الإرشادي واختبار قابلية الاستخدام`,
+          `المقابلات والتقييم الإرشادي`
+        ],
+        correct: 1,
+        explanation: `تحليلات الويب واختبار A/B يعتمدان على القياس بالأرقام والبيانات العددية، ولذلك هما من طرق التقييم الكمي.`
+      },
+      {
+        id: 11,
+        type: `mcq`,
+        source: `الكتاب المدرسي`,
+        topic: `القواعد الإرشادية`,
+        question: `إذا اكتشف الخبير أن تنسيق الأزرار وطريقة التنقل يختلفان من صفحة لأخرى داخل نفس الموقع، فأي قاعدة إرشادية لم تتحقق؟`,
+        options: [
+          `وضوح حالة النظام`,
+          `منع الأخطاء`,
+          `الاتساق`,
+          `معدل التحويل`
+        ],
+        correct: 2,
+        explanation: `قاعدة «الاتساق» تعني التحقق من أن التصميم والعمليات موحدة ومتناسقة عبر صفحات الموقع كافة.`
+      },
+      {
+        id: 12,
+        type: `mcq`,
+        source: `الكتاب المدرسي`,
+        topic: `القواعد الإرشادية`,
+        question: `أي قاعدة إرشادية تتحقق مما إذا كان الموقع يظهر للمستخدم مؤشرات المعالجة ورسائل أخطاء الإدخال بوضوح؟`,
+        options: [
+          `وضوح حالة النظام`,
+          `الاتساق`,
+          `منع الأخطاء`,
+          `اختبار A/B`
+        ],
+        correct: 0,
+        explanation: `«وضوح حالة النظام» يعني إعلام المستخدم بما يحدث حاليًا عبر مؤشرات المعالجة أو التقدم ورسائل أخطاء الإدخال الواضحة.`
+      },
+      {
+        id: 13,
+        type: `mcq`,
+        source: `الكتاب المدرسي`,
+        topic: `القواعد الإرشادية`,
+        question: `تصميم نموذج التسجيل بحيث ينبه المستخدم قبل إرسال بيانات ناقصة أو غير صالحة يُعد تطبيقًا مباشرًا لقاعدة:`,
+        options: [
+          `إجمالي مشاهدات الصفحة (PV)`,
+          `منع الأخطاء`,
+          `معدل الارتداد`,
+          `التقييم الكمي`
+        ],
+        correct: 1,
+        explanation: `قاعدة «منع الأخطاء» تعني تصميم الواجهة بحيث يصعب على المستخدمين ارتكاب الأخطاء أو تمنع وقوعها من الأساس.`
+      },
+      {
+        id: 14,
+        type: `mcq`,
+        source: `الكتاب المدرسي`,
+        topic: `التكامل بين النوعي والكمي`,
+        question: `أي العبارات التالية تعبر بدقة عن الفكرة الرئيسة لتكامل التقييم النوعي والكمي؟`,
+        options: [
+          `الأرقام تكشف «كم» وما يحدث، والطرق النوعية تكشف «لماذا» والأسباب المحتملة.`,
+          `التقييم الكمي يغني تمامًا عن سؤال المستخدمين أو مراجعة الخبراء.`,
+          `التقييم النوعي يعتمد على عدّ الزيارات وحساب معدل التحويل رقميًا.`,
+          `كلا التقييمين يقتصران على قياس إجمالي مشاهدات الصفحة فقط.`
+        ],
+        correct: 0,
+        explanation: `الجمع بين «كم» الخاصة بالبيانات الكمية (PV، معدل الارتداد، CVR) و«لماذا» الخاصة بالطرق النوعية (اختبارات قابلية الاستخدام، المقابلات، التقييم الإرشادي) يعطي أوضح صورة لتقييم الموقع.`
+      },
+      {
+        id: 15,
+        type: `mcq`,
+        source: `الكتاب المدرسي`,
+        topic: `حدود المؤشرات الكمية`,
+        question: `لماذا يجب تفسير مؤشر «معدل الارتداد (Bounce Rate)» وفق تعريف أداة التحليل المستخدمة؟`,
+        options: [
+          `لأنه يتطابق دائمًا مع إجمالي مشاهدات الصفحة (PV).`,
+          `لأن تعريفه وطريقة حسابه يختلفان بحسب أداة التحليل وإعداداتها.`,
+          `لأنه يُعد من أدوات التقييم النوعي المعتمدة على المقابلات.`,
+          `لأنه يقيس فقط التزام المصمم بقاعدة الاتساق.`
+        ],
+        correct: 1,
+        explanation: `نص الكتاب المدرسي على أن معدل الارتداد مؤشر للتفاعل يختلف تعريفه وطريقة حسابه بحسب أداة التحليل وإعداداتها، لذا يجب تفسيره وفق تعريف الأداة.`
+      },
+
+      // 8 أسئلة مقالية (حصرياً من التقييمات الرسمية والكتاب المدرسي للدرس 4-3)
+      {
+        id: 16,
+        type: `essay`,
+        source: `التقييمات — النموذج A`,
+        topic: `التقييم النوعي والكمي`,
+        question: `قارن بين التقييم النوعي والتقييم الكمي، موضحًا الهدف من كل منهما والتقنيات المستخدمة في كل فئة.`,
+        keywords: [`النوعي`, `الكمي`, `لماذا`, `كم`, `الملاحظة`, `المقابلات`, `الأرقام`, `تحليلات`],
+        modelAnswer: `• التقييم النوعي: يركز على الفهم التفصيلي لتجربة المستخدم واكتشاف الأسباب المحتملة («لماذا») عبر الملاحظة والمقابلات والأدلة الوصفية. ومن تقنياته: اختبار قابلية الاستخدام، المقابلات المباشرة، والتقييم الإرشادي.\n• التقييم الكمي: يركز على القياس بالأرقام واستخدام البيانات العددية والمقاييس المحددة لقياس السلوك والنتائج («كم»). ومن تقنياته: تحليلات الويب (PV، معدل الارتداد، CVR) واختبار A/B.`
+      },
+      {
+        id: 17,
+        type: `essay`,
+        source: `التقييمات والكتاب المدرسي`,
+        topic: `الجمع بين التقييمين`,
+        question: `لماذا يُعد الجمع بين التقييم النوعي والتقييم الكمي أكثر فائدة عند تقييم موقع إلكتروني مقارنة بالاعتماد على أحدهما فقط؟`,
+        keywords: [`الأرقام`, `لماذا`, `كم`, `السبب`, `تجربة`, `أوضح`, `المستخدم`],
+        modelAnswer: `لأن التقييم الكمي والأرقام (مثل PV ومعدل الارتداد وCVR) تكشف مقدار الاستخدام وما الذي يحدث فعليًا («كم»)، لكنها لا توضح سبب حدوثه؛ بينما يكشف التقييم النوعي (اختبارات قابلية الاستخدام، المقابلات، التقييم الإرشادي) تجربة المستخدم والأسباب المحتملة («لماذا»). والجمع بينهما مع مراجعة الخبراء يعطي أوضح صورة لتبرير توصيات التحسين.`
+      },
+      {
+        id: 18,
+        type: `essay`,
+        source: `التقييمات — الواجبات والنموذج A`,
+        topic: `تحليلات الويب (PV و CVR)`,
+        question: `وضح بإيجاز المقصود بمفهوم «تحليلات الويب»، ثم اشرح مؤشري مشاهدات الصفحة (PV) ومعدل التحويل (CVR) مبينًا أهمية كل منهما وحدود استخدامه.`,
+        keywords: [`تحليلات`, `قياس`, `مشاهدة`, `التحويل`, `هدف`, `إجراء`, `حدود`],
+        modelAnswer: `• تحليلات الويب: جمع وقياس وتحليل بيانات استخدام الموقع لفهم الوصول والتفاعل والنتائج، وهي أداة تقييم كمي.\n• مشاهدات الصفحة (PV): إجمالي عدد مرات مشاهدة صفحة ما؛ أهميتها قياس حجم الوصول والزيارات، وحدودها أنها لا تفسر مدى رضا المستخدم أو سبب خروجه.\n• معدل التحويل (CVR): نسبة المستخدمين أو الجلسات التي حققت إجراءً مستهدفًا؛ أهميته قياس تحقيق أهداف الموقع مع تحديد المقام وطريقة الحساب، وحدوده أنه لا يوضح سبب عدم إتمام الباقين للهدف.`
+      },
+      {
+        id: 19,
+        type: `essay`,
+        source: `التقييمات — النموذج A والكتاب المدرسي`,
+        topic: `معدل الارتداد وتفسير السلوك`,
+        question: `وضح المقصود بمؤشر «معدل الارتداد (Bounce Rate)»، ولماذا لا يكفي المؤشر الكمي وحده لتفسير سبب مغادرة الزوار للموقع، وكيف تساهم الطرق النوعية في ذلك؟`,
+        keywords: [`الارتداد`, `الصفحة الأولى`, `الأداة`, `سبب`, `المغادرة`, `النوعية`],
+        modelAnswer: `• معدل الارتداد (Bounce Rate): مؤشر للتفاعل يختلف تعريفه وطريقة حسابه بحسب أداة التحليل، ومن أمثلته المبسطة نسبة الجلسات التي غادر فيها المستخدمون بعد مشاهدة الصفحة الأولى فقط.\n• لا يكفي المؤشر الكمي وحده لأنه يخبرنا بعدد أو نسبة المغادرين دون توضيح السبب (هل لبطء الصفحة، أم صعوبة التنقل، أم عدم ملاءمة المحتوى؟).\n• تساهم الطرق النوعية (مثل اختبار قابلية الاستخدام والمقابلات والتقييم الإرشادي) في ملاحظة المستخدمين وسؤالهم لاكتشاف السبب الحقيقي وراء المغادرة.`
+      },
+      {
+        id: 20,
+        type: `essay`,
+        source: `التقييمات — النموذج A والكتاب المدرسي`,
+        topic: `التقييم الإرشادي`,
+        question: `تحدث عن «التقييم الإرشادي (Heuristic Evaluation)» مبينًا تعريفه، ومن يقوم به، وأهم القواعد الإرشادية الثلاث المستخدمة في فحص واجهة المستخدم.`,
+        keywords: [`خبراء`, `قواعد`, `الاتساق`, `منع الأخطاء`, `حالة النظام`, `واجهة`],
+        modelAnswer: `• التعريف: شكل من أشكال التقييم النوعي، وهو مراجعة لواجهة المستخدم (UI) استنادًا إلى قواعد أو مبادئ إرشادية عملية للكشف عن أسباب مشكلات قابلية الاستخدام.\n• من يقوم به: يقوم به خبراء مختصون.\n• القواعد الإرشادية الثلاث:\n  1. الاتساق: توحيد التصميم والعمليات عبر الموقع.\n  2. منع الأخطاء: جعل التصميم يقلل أو يمنع وقوع المستخدمين في الأخطاء.\n  3. وضوح حالة النظام: توضيح حالة النظام للمستخدم باستمرار مثل مؤشرات المعالجة ورسائل أخطاء الإدخال.`
+      },
+      {
+        id: 21,
+        type: `essay`,
+        source: `التقييمات — النموذج B`,
+        topic: `اختبار قابلية الاستخدام`,
+        question: `اشرح كيف يتم تنفيذ «اختبار قابلية الاستخدام» كإحدى أدوات التقييم النوعي، وما هي الأهداف الأساسية من ورائه في تحسين واجهة المستخدم؟`,
+        keywords: [`مراقبة`, `يستكشف`, `الفعلية`, `يصعب`, `تحسين`, `واجهة`],
+        modelAnswer: `• كيفية التنفيذ: جعل المستخدمين يستكشفون الموقع الإلكتروني فعليًا وينفذون مهام حقيقية مع مراقبة العمليات الفعلية وسلوكهم أثناء الاستخدام.\n• الأهداف الأساسية: تحديد النقاط والخطوات التي يصعب استخدامها أو تربك المستخدم، وفهم تجربة الاستخدام الواقعية؛ مما يساعد على تحسين واجهة المستخدم وتذليل العقبات.`
+      },
+      {
+        id: 22,
+        type: `essay`,
+        source: `التقييمات — النموذج C`,
+        topic: `المقابلات المباشرة`,
+        question: `وضح دور «المقابلات المباشرة» في التقييم النوعي، وكيف تساعد في الاستماع إلى آراء المستخدمين واحتياجاتهم واستيائهم؟`,
+        keywords: [`الاستماع`, `آراء`, `احتياجات`, `انطباعات`, `استياء`, `تحسين`],
+        modelAnswer: `المقابلات المباشرة أداة تقييم نوعي يتم فيها التحدث مع المستخدمين بشكل مباشر لجمع أدلة وصفية حول تجربتهم. وتساعد في الاستماع إلى انطباعاتهم الصريحة، وفهم احتياجاتهم وتوقعاتهم، والتعرف على أسباب استيائهم وصعوباتهم وطلبات التحسين التي لا تظهرها الأرقام وحدها.`
+      },
+      {
+        id: 23,
+        type: `essay`,
+        source: `التقييمات — النموذج C`,
+        topic: `اختبار A/B`,
+        question: `اشرح فكرة «اختبار A/B» وكيف يساهم في قياس سلوك المستخدمين ومقارنة تصميمين للتحقق من أيهما يؤدي إلى نتائج أفضل.`,
+        keywords: [`نسختين`, `خيارين`, `مقارنة`, `مقياس`, `بيانات`, `أفضل`],
+        modelAnswer: `تقوم فكرة اختبار A/B على إعداد نسختين أو تصميمين مختلفين (النسخة A والنسخة B) واختبارهما في تجربة منظمة على المستخدمين وفق مقياس محدد. ويساهم في قياس سلوك المستخدمين رقميًا ومقارنة بيانات النسختين للتحقق بموضوعية من التصميم الذي يحقق نتائج أفضل.`
+      }
+    ];
+
+    const OPTION_LETTERS = [`أ`, `ب`, `ج`, `د`];
+
+    let appState = {
+      activeTab: `quiz`,
+      studentName: ``,
+      quizStarted: false,
+      currentIndex: 0,
+      mcqAnswers: {},
+      essayAnswers: {},
+      checkedMap: {},
+      remainingSeconds: TOTAL_DURATION_SECONDS,
+      submitted: false,
+      elapsedSeconds: 0,
+      submittedDate: ``
+    };
+
+    let timerInterval = null;
+    let saveDebounceTimer = null;
+
+    function byId(id) {
+      return document.getElementById(id);
+    }
+
+    function escapeHtml(text) {
+      const str = String(text == null ? `` : text);
+      return str
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function formatTime(totalSecs) {
+      const safe = Math.max(0, Math.floor(totalSecs));
+      const mins = Math.floor(safe / 60);
+      const secs = safe % 60;
+      return `${String(mins).padStart(2, `0`)}:${String(secs).padStart(2, `0`)}`;
+    }
+
+    function persistState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
+      window.notebookAppApi.setAppState(appState).catch(function () {});
+    }
+
+    function schedulePersistState() {
+      clearTimeout(saveDebounceTimer);
+      saveDebounceTimer = setTimeout(persistState, 250);
+    }
+
+    function switchMainTab(tabName) {
+      const validTabs = [`instructions`, `quiz`, `result`];
+      if (!validTabs.includes(tabName)) return;
+
+      appState.activeTab = tabName;
+
+      validTabs.forEach(function (name) {
+        const content = byId(`tab-${name}`);
+        const btn = byId(`tab-btn-${name}`);
+        if (content) content.classList.toggle(`active`, name === tabName);
+        if (btn) btn.classList.toggle(`active`, name === tabName);
+      });
+
+      updateTimerVisibility();
+      persistState();
+    }
+
+    function updateTimerVisibility() {
+      const timerEl = byId(`floating-timer`);
+      if (!timerEl) return;
+      const shouldShow = appState.quizStarted && !appState.submitted && appState.activeTab === `quiz`;
+      timerEl.classList.toggle(`visible`, shouldShow);
+      timerEl.classList.toggle(`low-time`, appState.remainingSeconds <= 300);
+    }
+
+    function startTimerLoop() {
+      if (timerInterval) clearInterval(timerInterval);
+      if (!appState.quizStarted || appState.submitted) return;
+
+      timerInterval = setInterval(function () {
+        if (!appState.quizStarted || appState.submitted) {
+          clearInterval(timerInterval);
+          return;
+        }
+        if (appState.remainingSeconds > 0) {
+          appState.remainingSeconds -= 1;
+          appState.elapsedSeconds = TOTAL_DURATION_SECONDS - appState.remainingSeconds;
+          renderTimerDisplay();
+          if (appState.remainingSeconds % 10 === 0) persistState();
+        } else {
+          clearInterval(timerInterval);
+          finalizeSubmission();
+        }
+      }, 1000);
+    }
+
+    function renderTimerDisplay() {
+      const display = byId(`timer-display`);
+      if (display) display.textContent = formatTime(appState.remainingSeconds);
+      updateTimerVisibility();
+    }
+
+    function startQuiz() {
+      const nameInput = byId(`student-name-input`);
+      const msgEl = byId(`setup-message`);
+      const rawName = nameInput ? nameInput.value.trim() : ``;
+
+      if (rawName.length < 3) {
+        if (nameInput) nameInput.classList.add(`input-error`);
+        if (msgEl) {
+          msgEl.textContent = `يرجى كتابة اسمك الثلاثي (3 أحرف على الأقل) قبل بدء الاختبار لتوثيق الشهادة.`;
+          msgEl.classList.add(`show`);
+        }
+        if (nameInput) nameInput.focus();
+        return;
+      }
+
+      if (nameInput) nameInput.classList.remove(`input-error`);
+      if (msgEl) msgEl.classList.remove(`show`);
+
+      appState.studentName = rawName;
+      appState.quizStarted = true;
+      appState.submitted = false;
+      appState.currentIndex = 0;
+
+      showActiveQuizView();
+      startTimerLoop();
+      persistState();
+    }
+
+    function showActiveQuizView() {
+      const setupCard = byId(`quiz-setup`);
+      const quizCard = byId(`quiz-container`);
+      const badge = byId(`active-student-badge`);
+
+      if (setupCard) setupCard.classList.add(`hidden-panel`);
+      if (quizCard) quizCard.classList.remove(`hidden-panel`);
+      if (badge) badge.textContent = `👤 الطالب: ${appState.studentName}`;
+
+      renderTimerDisplay();
+      renderQuestionDots();
+      renderCurrentQuestion();
+    }
+
+    function isQuestionAnswered(idx) {
+      const q = QUESTIONS[idx];
+      if (!q) return false;
+      if (q.type === `mcq`) {
+        return typeof appState.mcqAnswers[q.id] === `number`;
+      }
+      const txt = appState.essayAnswers[q.id] || ``;
+      return txt.trim().length > 0;
+    }
+
+    function renderQuestionDots() {
+      const container = byId(`question-dots`);
+      if (!container) return;
+
+      let html = ``;
+      QUESTIONS.forEach(function (q, idx) {
+        const classes = [`q-dot`];
+        if (idx === appState.currentIndex) {
+          classes.push(`current`);
+        } else if (appState.checkedMap[q.id]) {
+          if (q.type === `mcq`) {
+            classes.push(appState.mcqAnswers[q.id] === q.correct ? `checked-ok` : `checked-err`);
+          } else {
+            classes.push(`checked-ok`);
+          }
+        } else if (isQuestionAnswered(idx)) {
+          classes.push(`answered`);
+        }
+        html += `<button type="button" class="${classes.join(` `)}" onclick="jumpToQuestion(${idx})" aria-label="الانتقال إلى السؤال ${idx + 1}">${idx + 1}</button>`;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function updateProgressUI() {
+      const answeredCount = QUESTIONS.reduce(function (acc, _q, idx) {
+        return acc + (isQuestionAnswered(idx) ? 1 : 0);
+      }, 0);
+
+      const progressBadge = byId(`quiz-progress`);
+      if (progressBadge) {
+        progressBadge.textContent = `${appState.currentIndex + 1} من ${QUESTIONS.length} (أُجيب: ${answeredCount})`;
+      }
+
+      const fill = byId(`progress-fill`);
+      if (fill) {
+        const pct = Math.round((answeredCount / QUESTIONS.length) * 100);
+        fill.style.width = `${pct}%`;
+      }
+    }
+
+    function renderCurrentQuestion() {
+      const q = QUESTIONS[appState.currentIndex];
+      if (!q) return;
+
+      const titleEl = byId(`question-title`);
+      if (titleEl) {
+        titleEl.textContent = q.type === `mcq`
+          ? `السؤال ${appState.currentIndex + 1} — اختيار من متعدد`
+          : `السؤال ${appState.currentIndex + 1} — سؤال مقالي`;
+      }
+
+      const area = byId(`dynamic-quiz-area`);
+      if (!area) return;
+
+      const typeLabel = q.type === `mcq` ? `اختيار من متعدد` : `سؤال مقالي`;
+      let contentHtml = `
+        <div class="question-box">
+          <div class="question-meta">
+            <span class="badge badge-accent">${typeLabel}</span>
+            <span class="badge badge-info">${escapeHtml(q.topic)}</span>
+            <span class="badge">المصدر: ${escapeHtml(q.source)}</span>
+          </div>
+          <p class="question-text">${escapeHtml(q.question)}</p>
+      `;
+
+      if (q.type === `mcq`) {
+        const selectedVal = appState.mcqAnswers[q.id];
+        const isChecked = Boolean(appState.checkedMap[q.id]);
+
+        contentHtml += `<div class="options-list" role="radiogroup" aria-label="خيارات الإجابة">`;
+        q.options.forEach(function (optText, optIdx) {
+          const btnClasses = [`option-btn`];
+          if (selectedVal === optIdx) btnClasses.push(`selected`);
+          if (isChecked) {
+            if (optIdx === q.correct) btnClasses.push(`correct`);
+            else if (selectedVal === optIdx && optIdx !== q.correct) btnClasses.push(`wrong`);
+          }
+          contentHtml += `
+            <button type="button" class="${btnClasses.join(` `)}" onclick="selectOption(${q.id}, ${optIdx})" role="radio" aria-checked="${selectedVal === optIdx ? `true` : `false`}">
+              <span class="option-letter">${OPTION_LETTERS[optIdx]}</span>
+              <span>${escapeHtml(optText)}</span>
+            </button>
+          `;
+        });
+        contentHtml += `</div>`;
+      } else {
+        const essayVal = appState.essayAnswers[q.id] || ``;
+        const charCount = essayVal.trim().length;
+        contentHtml += `
+          <div class="field-group" style="margin: 0;">
+            <label class="field-label" for="essay-input-${q.id}">✍️ اكتب إجابتك المنظمة هنا:</label>
+            <textarea id="essay-input-${q.id}" class="essay-textarea" placeholder="اكتب إجابة واضحة ومفصلة مستمدة من الدرس الثالث..." oninput="updateEssayAnswer(${q.id}, this.value)">${escapeHtml(essayVal)}</textarea>
+            <div class="essay-helper">
+              <span>تلميح: اذكر التعريف والمفاهيم الأساسية بدقة.</span>
+              <span id="essay-count-${q.id}">عدد الأحرف: ${charCount}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      contentHtml += `</div>`;
+      area.innerHTML = contentHtml;
+
+      const prevBtn = byId(`prev-quiz`);
+      const nextBtn = byId(`next-quiz`);
+      if (prevBtn) prevBtn.disabled = appState.currentIndex === 0;
+      if (nextBtn) nextBtn.disabled = appState.currentIndex === QUESTIONS.length - 1;
+
+      renderFeedbackArea();
+      renderQuestionDots();
+      updateProgressUI();
+    }
+
+    function renderFeedbackArea() {
+      const fb = byId(`feedback-area`);
+      if (!fb) return;
+
+      const q = QUESTIONS[appState.currentIndex];
+      if (!q || !appState.checkedMap[q.id]) {
+        fb.innerHTML = ``;
+        return;
+      }
+
+      if (q.type === `mcq`) {
+        const userAns = appState.mcqAnswers[q.id];
+        if (typeof userAns !== `number`) {
+          fb.innerHTML = `
+            <div class="feedback-card err">
+              <p class="feedback-heading">⚠️ لم تختر إجابة بعد</p>
+              <p class="feedback-body">اختر أحد الخيارات الأربعة أولاً ثم اضغط على «تحقق».</p>
+            </div>
+          `;
+          return;
+        }
+        const isCorrect = userAns === q.correct;
+        const cardClass = isCorrect ? `ok` : `err`;
+        const title = isCorrect
+          ? `✅ إجابة صحيحة! أحسنت.`
+          : `❌ إجابة غير دقيقة — الإجابة الصحيحة هي: (${OPTION_LETTERS[q.correct]}) ${escapeHtml(q.options[q.correct])}`;
+        fb.innerHTML = `
+          <div class="feedback-card ${cardClass}">
+            <p class="feedback-heading">${title}</p>
+            <p class="feedback-body"><strong>التعليل العلمي:</strong> ${escapeHtml(q.explanation)}</p>
+          </div>
+        `;
+      } else {
+        const userEssay = (appState.essayAnswers[q.id] || ``).trim();
+        const evaluation = evaluateEssay(q, userEssay);
+        const formattedModel = escapeHtml(q.modelAnswer).replace(/\n/g, `<br>`);
+        fb.innerHTML = `
+          <div class="feedback-card guide">
+            <p class="feedback-heading">📘 نموذج الإجابة الرسمي والتقييم الاسترشادي (${evaluation.label})</p>
+            <p class="feedback-body">${formattedModel}</p>
+          </div>
+        `;
+      }
+    }
+
+    function selectOption(questionId, optionIndex) {
+      appState.mcqAnswers[questionId] = optionIndex;
+      if (appState.checkedMap[questionId]) {
+        delete appState.checkedMap[questionId];
+      }
+      renderCurrentQuestion();
+      persistState();
+    }
+
+    function updateEssayAnswer(questionId, value) {
+      appState.essayAnswers[questionId] = value;
+      const counter = byId(`essay-count-${questionId}`);
+      if (counter) counter.textContent = `عدد الأحرف: ${value.trim().length}`;
+      renderQuestionDots();
+      updateProgressUI();
+      schedulePersistState();
+    }
+
+    function checkCurrentAnswer() {
+      const q = QUESTIONS[appState.currentIndex];
+      if (!q) return;
+
+      if (q.type === `mcq` && typeof appState.mcqAnswers[q.id] !== `number`) {
+        const fb = byId(`feedback-area`);
+        if (fb) {
+          fb.innerHTML = `
+            <div class="feedback-card err">
+              <p class="feedback-heading">⚠️ اختر إجابة أولاً</p>
+              <p class="feedback-body">يرجى تحديد أحد الخيارات قبل الضغط على زر «تحقق».</p>
+            </div>
+          `;
+        }
+        return;
+      }
+
+      if (q.type === `essay` && (appState.essayAnswers[q.id] || ``).trim().length < 8) {
+        const fb = byId(`feedback-area`);
+        if (fb) {
+          fb.innerHTML = `
+            <div class="feedback-card err">
+              <p class="feedback-heading">✍️ اكتب محاولتك أولاً</p>
+              <p class="feedback-body">اكتب إجابتك في مربع النص أولاً (8 أحرف على الأقل) لعرض نموذج الإجابة الرسمي ومقارنتها.</p>
+            </div>
+          `;
+        }
+        return;
+      }
+
+      appState.checkedMap[q.id] = true;
+      renderCurrentQuestion();
+      persistState();
+    }
+
+    function navigateQuiz(delta) {
+      const next = appState.currentIndex + delta;
+      if (next < 0 || next >= QUESTIONS.length) return;
+      appState.currentIndex = next;
+      cancelSubmitConfirm();
+      renderCurrentQuestion();
+      persistState();
+    }
+
+    function jumpToQuestion(idx) {
+      if (idx < 0 || idx >= QUESTIONS.length) return;
+      appState.currentIndex = idx;
+      cancelSubmitConfirm();
+      renderCurrentQuestion();
+      persistState();
+    }
+
+    function submitQuiz() {
+      const panel = byId(`submit-confirm-panel`);
+      const textEl = byId(`submit-confirm-text`);
+      if (!panel || !textEl) return;
+
+      const unanswered = [];
+      QUESTIONS.forEach(function (q, idx) {
+        if (!isQuestionAnswered(idx)) unanswered.push(idx + 1);
+      });
+
+      if (unanswered.length > 0) {
+        textEl.textContent = `تنبيه: لم تُجب بعد عن (${unanswered.length}) سؤالاً: رقم (${unanswered.join(`، `)}). هل تريد إنهاء الاختبار الآن أم العودة لإكمالها؟`;
+      } else {
+        textEl.textContent = `أحسنت! أجبت عن جميع الأسئلة الـ 23. هل تؤكد إنهاء الاختبار واعتماد النتيجة والشهادة؟`;
+      }
+      panel.classList.add(`show`);
+    }
+
+    function cancelSubmitConfirm() {
+      const panel = byId(`submit-confirm-panel`);
+      if (panel) panel.classList.remove(`show`);
+    }
+
+    function confirmSubmitQuiz() {
+      cancelSubmitConfirm();
+      finalizeSubmission();
+    }
+
+    function evaluateEssay(q, text) {
+      const clean = (text || ``).trim();
+      if (!clean) {
+        return { passed: false, matchedCount: 0, label: `لم تتم الإجابة` };
+      }
+      let matched = 0;
+      (q.keywords || []).forEach(function (kw) {
+        if (clean.includes(kw)) matched += 1;
+      });
+      const passed = clean.length >= 25 && (matched >= 1 || clean.length >= 50);
+      return {
+        passed: passed,
+        matchedCount: matched,
+        label: passed ? `إجابة مستوفية للأفكار الأساسية` : `تحتاج لمزيد من التفصيل`
+      };
+    }
+
+    function computeScores() {
+      let mcqCorrect = 0;
+      let essayAnswered = 0;
+      let essayPassed = 0;
+
+      QUESTIONS.forEach(function (q) {
+        if (q.type === `mcq`) {
+          if (appState.mcqAnswers[q.id] === q.correct) mcqCorrect += 1;
+        } else {
+          const ans = (appState.essayAnswers[q.id] || ``).trim();
+          if (ans.length > 0) {
+            essayAnswered += 1;
+            if (evaluateEssay(q, ans).passed) essayPassed += 1;
+          }
+        }
+      });
+
+      const totalEarned = mcqCorrect + essayPassed;
+      const percent = Math.round((totalEarned / QUESTIONS.length) * 100);
+      const mcqPercent = Math.round((mcqCorrect / 15) * 100);
+
+      return {
+        mcqCorrect: mcqCorrect,
+        essayAnswered: essayAnswered,
+        essayPassed: essayPassed,
+        totalEarned: totalEarned,
+        percent: percent,
+        mcqPercent: mcqPercent
+      };
+    }
+
+    function finalizeSubmission() {
+      if (timerInterval) clearInterval(timerInterval);
+      appState.submitted = true;
+      appState.elapsedSeconds = TOTAL_DURATION_SECONDS - appState.remainingSeconds;
+      if (!appState.submittedDate) {
+        const now = new Date();
+        appState.submittedDate = now.toLocaleDateString(`ar-EG`, {
+          year: `numeric`,
+          month: `long`,
+          day: `numeric`
+        });
+      }
+
+      renderResultsView();
+      switchMainTab(`result`);
+      persistState();
+    }
+
+    function renderResultsView() {
+      const emptyEl = byId(`result-empty-state`);
+      const resEl = byId(`result-container`);
+      if (!appState.submitted) {
+        if (emptyEl) emptyEl.classList.remove(`hidden-panel`);
+        if (resEl) resEl.classList.add(`hidden-panel`);
+        return;
+      }
+
+      if (emptyEl) emptyEl.classList.add(`hidden-panel`);
+      if (resEl) resEl.classList.remove(`hidden-panel`);
+
+      const stats = computeScores();
+
+      const summaryEl = byId(`score-summary`);
+      if (summaryEl) {
+        summaryEl.textContent = `أتممت الاختبار الأسبوعي للدرس الثالث (طرق تقييم المواقع الإلكترونية) بنتيجة إجمالية ${stats.percent}% (${stats.totalEarned} من ${QUESTIONS.length} نقطة). حصلت في الاختيار من متعدد على ${stats.mcqCorrect} من 15، وأجبت عن ${stats.essayAnswered} من 8 أسئلة مقالية.`;
+      }
+
+      const kpiPct = byId(`kpi-percent`);
+      const kpiMcq = byId(`kpi-mcq`);
+      const kpiEssay = byId(`kpi-essay`);
+      const kpiTime = byId(`kpi-time`);
+
+      if (kpiPct) kpiPct.textContent = `${stats.percent}%`;
+      if (kpiMcq) kpiMcq.textContent = `${stats.mcqCorrect} / 15`;
+      if (kpiEssay) kpiEssay.textContent = `${stats.essayAnswered} / 8`;
+      if (kpiTime) kpiTime.textContent = formatTime(appState.elapsedSeconds);
+
+      const certName = byId(`cert-name`);
+      const certScore = byId(`cert-score`);
+      const certDate = byId(`cert-date`);
+      if (certName) certName.textContent = appState.studentName || `طالب منصة كودجي`;
+      if (certScore) certScore.textContent = `🌟 النتيجة: ${stats.percent}% (الموضوعي: ${stats.mcqCorrect}/15 | المقالي: ${stats.essayAnswered}/8)`;
+      if (certDate) certDate.textContent = appState.submittedDate || `—`;
+
+      const reportContainer = byId(`report-details-container`);
+      if (reportContainer) {
+        let html = ``;
+        QUESTIONS.forEach(function (q, idx) {
+          if (q.type === `mcq`) {
+            const userIdx = appState.mcqAnswers[q.id];
+            const isOk = userIdx === q.correct;
+            const userText = typeof userIdx === `number`
+              ? `(${OPTION_LETTERS[userIdx]}) ${escapeHtml(q.options[userIdx])}`
+              : `لم تتم الإجابة`;
+            const correctText = `(${OPTION_LETTERS[q.correct]}) ${escapeHtml(q.options[q.correct])}`;
+
+            html += `
+              <div class="report-item ${isOk ? `ok` : `err`}">
+                <div class="report-q-head">
+                  <span>س${idx + 1}: ${escapeHtml(q.question)}</span>
+                  <span class="badge ${isOk ? `badge-positive` : ``}">${isOk ? `✅ صحيح` : `❌ غير صحيح`}</span>
+                </div>
+                <div class="report-line"><strong>إجابتك:</strong> ${userText}</div>
+                <div class="report-line"><strong>الإجابة الصحيحة:</strong> ${correctText}</div>
+                <div class="report-line"><strong>التعليل:</strong> ${escapeHtml(q.explanation)}</div>
+              </div>
+            `;
+          } else {
+            const userEssay = (appState.essayAnswers[q.id] || ``).trim();
+            const evalRes = evaluateEssay(q, userEssay);
+            const formattedModel = escapeHtml(q.modelAnswer).replace(/\n/g, `<br>`);
+            html += `
+              <div class="report-item essay">
+                <div class="report-q-head">
+                  <span>س${idx + 1} (مقالي): ${escapeHtml(q.question)}</span>
+                  <span class="badge badge-info">${evalRes.label}</span>
+                </div>
+                <div class="report-line"><strong>إجابتك:</strong> ${userEssay ? escapeHtml(userEssay) : `لم تتم الإجابة`}</div>
+                <div class="report-line"><strong>نموذج الإجابة الرسمي:</strong><br>${formattedModel}</div>
+              </div>
+            `;
+          }
+        });
+        reportContainer.innerHTML = html;
+      }
+    }
+
+    function buildWhatsAppReportText() {
+      const stats = computeScores();
+      const lines = [
+        `📋 *تقرير الاختبار الأسبوعي — منصة كودجي*`,
+        `📚 *الدرس:* الوحدة الرابعة — الدرس الثالث (طرق تقييم المواقع الإلكترونية)`,
+        `👤 *اسم الطالب:* ${appState.studentName || `—`}`,
+        `📅 *التاريخ:* ${appState.submittedDate || `—`}`,
+        `⏱️ *الوقت المستغرق:* ${formatTime(appState.elapsedSeconds)}`,
+        `🌟 *النسبة الإجمالية:* ${stats.percent}% (${stats.totalEarned} / ${QUESTIONS.length})`,
+        `✅ *الاختيار من متعدد:* ${stats.mcqCorrect} / 15 (${stats.mcqPercent}%)`,
+        `✍️ *الأسئلة المقالية المجابة:* ${stats.essayAnswered} / 8 (المستوفية: ${stats.essayPassed} / 8)`,
+        ``,
+        `--- *ملخص إجابات الاختيار من متعدد* ---`
+      ];
+
+      QUESTIONS.forEach(function (q, idx) {
+        if (q.type === `mcq`) {
+          const userIdx = appState.mcqAnswers[q.id];
+          const ok = userIdx === q.correct;
+          const userLabel = typeof userIdx === `number` ? OPTION_LETTERS[userIdx] : `—`;
+          lines.push(`س${idx + 1}: ${ok ? `✅` : `❌`} (إجابة الطالب: ${userLabel} | الصحيحة: ${OPTION_LETTERS[q.correct]})`);
+        }
+      });
+
+      lines.push(``);
+      lines.push(`--- *إجابات الأسئلة المقالية* ---`);
+      QUESTIONS.forEach(function (q, idx) {
+        if (q.type === `essay`) {
+          const txt = (appState.essayAnswers[q.id] || ``).trim() || `لم تتم الإجابة`;
+          lines.push(`س${idx + 1} (${q.topic}): ${txt}`);
+        }
+      });
+
+      lines.push(``);
+      lines.push(`👨‍🏫 *موجه إلى:* المهندس أندرو مجدي`);
+      return lines.join(`\n`);
+    }
+
+    function copyReportToClipboard() {
+      const reportText = buildWhatsAppReportText();
+      const msgEl = byId(`copy-feedback`);
+
+      function showCopySuccess() {
+        if (msgEl) {
+          msgEl.textContent = `✅ تم نسخ التقرير بالكامل! افتح واتساب الآن وألصق التقرير لإرساله للمهندس أندرو مجدي.`;
+          msgEl.className = `inline-message success show`;
+        }
+      }
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+        navigator.clipboard.writeText(reportText).then(showCopySuccess).catch(function () {
+          fallbackCopyText(reportText, showCopySuccess);
+        });
+      } else {
+        fallbackCopyText(reportText, showCopySuccess);
+      }
+    }
+
+    function fallbackCopyText(text, onDone) {
+      const ta = document.createElement(`textarea`);
+      ta.value = text;
+      ta.setAttribute(`readonly`, ``);
+      ta.style.position = `fixed`;
+      ta.style.opacity = `0`;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand(`copy`);
+        onDone();
+      } catch (_err) {
+        const msgEl = byId(`copy-feedback`);
+        if (msgEl) {
+          msgEl.textContent = `تعذر النسخ التلقائي في المتصفح؛ يرجى التأكد من منح صلاحية الحافظة.`;
+          msgEl.className = `inline-message error show`;
+        }
+      }
+      document.body.removeChild(ta);
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `⚠️ اضغط مرة أخرى لتأكيد إعادة الاختبار`;
+        setTimeout(function () {
+          if (btn && btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `🔄 إعادة الاختبار`;
+          }
+        }, 4000);
+        return;
+      }
+
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `🔄 إعادة الاختبار`;
+      }
+
+      if (timerInterval) clearInterval(timerInterval);
+
+      appState = {
+        activeTab: `quiz`,
+        studentName: appState.studentName,
+        quizStarted: false,
+        currentIndex: 0,
+        mcqAnswers: {},
+        essayAnswers: {},
+        checkedMap: {},
+        remainingSeconds: TOTAL_DURATION_SECONDS,
+        submitted: false,
+        elapsedSeconds: 0,
+        submittedDate: ``
+      };
+
+      const setupCard = byId(`quiz-setup`);
+      const quizCard = byId(`quiz-container`);
+      const nameInput = byId(`student-name-input`);
+      const copyMsg = byId(`copy-feedback`);
+
+      if (setupCard) setupCard.classList.remove(`hidden-panel`);
+      if (quizCard) quizCard.classList.add(`hidden-panel`);
+      if (nameInput) nameInput.value = appState.studentName || ``;
+      if (copyMsg) copyMsg.classList.remove(`show`);
+
+      renderTimerDisplay();
+      renderResultsView();
+      switchMainTab(`quiz`);
+      persistState();
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        }
+      } catch (_err) {
+        // Fallback silently to fresh state
+      }
+
+      const nameInput = byId(`student-name-input`);
+      if (nameInput && appState.studentName) {
+        nameInput.value = appState.studentName;
+      }
+
+      if (appState.submitted) {
+        renderResultsView();
+        showActiveQuizView();
+        switchMainTab(appState.activeTab || `result`);
+      } else if (appState.quizStarted) {
+        showActiveQuizView();
+        startTimerLoop();
+        switchMainTab(appState.activeTab || `quiz`);
+      } else {
+        renderResultsView();
+        renderTimerDisplay();
+        switchMainTab(appState.activeTab || `quiz`);
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
